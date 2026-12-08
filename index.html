@@ -651,7 +651,7 @@ const sugerir = () => {
 form.correo.addEventListener('blur', sugerir);
 form.correo.addEventListener('input', () => { sug.hidden = true; });
 sug.addEventListener('click', () => { form.correo.value = sug.dataset.v; sug.hidden = true; form.correo.focus(); });
-const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxw95ikTLVUx4T257heragNyz1XkJQNWi1pX6Tru8g4rQJc_zg5ktR6DAchEPFUEcJSHg/exec'; // URL de la app web de Google Apps Script (termina en /exec)
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUyIyuVqAodEZ2F-OoxlFfI_FHptFfoU1PI4JJAl5dA5JomedNXCIjEmWQ1JGL9yO5lQ/exec'; // URL de la app web de Google Apps Script (termina en /exec)
 const otroWrap = document.getElementById('otro-wrap');
 form.sector.addEventListener('change', () => { otroWrap.hidden = form.sector.value !== 'Otro'; if (!otroWrap.hidden) form.sector_otro.focus(); });
 const sectorVal = () => form.sector.value === 'Otro' && form.sector_otro.value.trim() ? 'Otro: ' + form.sector_otro.value.trim().slice(0, 60) : form.sector.value;
