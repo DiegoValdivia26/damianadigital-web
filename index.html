@@ -615,7 +615,7 @@ const form = document.getElementById('form-contacto');
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : '#contacto';
 ['wa','wa-footer'].forEach(id => { const a = document.getElementById(id); a.href = waLink('Hola, me interesa platicar con Damiana Digital.'); if (WA_NUMBER) { a.target = '_blank'; a.rel = 'noopener'; } });
 const LOADED = Date.now();
-const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzkik4-LlXoB7yMjvIpii-ZbrU715v3HnEcmCn8WMa1OUFCFe04b7hJtU0h8a0onAOFTg/exec'; // URL de la app web de Google Apps Script (termina en /exec)
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxw95ikTLVUx4T257heragNyz1XkJQNWi1pX6Tru8g4rQJc_zg5ktR6DAchEPFUEcJSHg/exec'; // URL de la app web de Google Apps Script (termina en /exec)
 const otroWrap = document.getElementById('otro-wrap');
 form.sector.addEventListener('change', () => { otroWrap.hidden = form.sector.value !== 'Otro'; if (!otroWrap.hidden) form.sector_otro.focus(); });
 const sectorVal = () => form.sector.value === 'Otro' && form.sector_otro.value.trim() ? 'Otro: ' + form.sector_otro.value.trim().slice(0, 60) : form.sector.value;
