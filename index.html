@@ -264,6 +264,7 @@ p{margin:0}
 .ways a:hover span{color:var(--florc)}
 form{background:var(--niebla);color:var(--monte);border-radius:28px;padding:clamp(24px,3.4vw,44px);display:grid;gap:18px}
 label{font-size:14px;font-weight:700;display:grid;gap:8px}
+label[hidden]{display:none}
 input,select,textarea{font:500 16px Manrope,sans-serif;color:var(--monte);background:#fff;border:1.5px solid var(--concreto);border-radius:14px;padding:14px 16px;min-height:52px;width:100%;transition:border-color .3s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--flor)}
 textarea{min-height:110px;resize:vertical}
@@ -505,6 +506,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
     <input type="checkbox" id="n4" name="n" value="Aún no sé"><label for="n4">Aún no sé</label>
    </div></fieldset>
    <label>Sector<select name="sector" id="f-sector"><option>Inmobiliario</option><option>Hotel o turismo</option><option>Restaurante o comercio</option><option>Ecommerce</option><option>Otro</option></select></label>
+   <label id="otro-wrap" hidden>¿Cuál sector?<input name="sector_otro" id="f-sector-otro" autocomplete="off" placeholder="Por ejemplo: salud, educación, industria"></label>
    <label>Cuéntanos un poco más<textarea name="msg" id="f-msg" placeholder="Qué vendes, qué te gustaría lograr y para cuándo."></textarea></label>
    <button class="btn ink" type="submit" id="form-contacto-enviar">Enviar <span class="ar">→</span></button>
    <p class="ok" role="status" id="ok"></p>
@@ -614,6 +616,9 @@ const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURI
 ['wa','wa-footer'].forEach(id => { const a = document.getElementById(id); a.href = waLink('Hola, me interesa platicar con Damiana Digital.'); if (WA_NUMBER) { a.target = '_blank'; a.rel = 'noopener'; } });
 const LOADED = Date.now();
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzkik4-LlXoB7yMjvIpii-ZbrU715v3HnEcmCn8WMa1OUFCFe04b7hJtU0h8a0onAOFTg/exec'; // URL de la app web de Google Apps Script (termina en /exec)
+const otroWrap = document.getElementById('otro-wrap');
+form.sector.addEventListener('change', () => { otroWrap.hidden = form.sector.value !== 'Otro'; if (!otroWrap.hidden) form.sector_otro.focus(); });
+const sectorVal = () => form.sector.value === 'Otro' && form.sector_otro.value.trim() ? 'Otro: ' + form.sector_otro.value.trim().slice(0, 60) : form.sector.value;
 const btn = document.getElementById('form-contacto-enviar'), err = document.getElementById('err');
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -628,12 +633,13 @@ form.addEventListener('submit', async e => {
   if (form.website.value || elapsed < 3000) { form.classList.add('sent'); return; } // bot: se ve igual, no se envía
   if (Date.now() - last < 60000) { err.textContent = 'Ya recibimos tu mensaje. Si necesitas agregar algo, escríbenos a hola@damianadigital.com.'; return; }
   if (!FORM_ENDPOINT) { err.textContent = 'El formulario está en configuración. Escríbenos a hola@damianadigital.com.'; return; }
-  const data = new URLSearchParams({ tk: 'dd-web-1', t: String(Math.round(elapsed / 1000)), nombre, empresa: form.empresa.value.trim(), telefono: tel, correo, necesita: needs, sector: form.sector.value, mensaje: form.msg.value.trim(), pagina: location.href });
+  const data = new URLSearchParams({ tk: 'dd-web-1', t: String(Math.round(elapsed / 1000)), nombre, empresa: form.empresa.value.trim(), telefono: tel, correo, necesita: needs, sector: sectorVal(), mensaje: form.msg.value.trim(), pagina: location.href });
   btn.disabled = true; btn.firstChild.textContent = 'Enviando… ';
   try {
     await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
     try { sessionStorage.setItem('dd_sent', String(Date.now())); } catch (x) {}
     track('generate_lead', { form_id: 'contacto', servicio: needs, sector: form.sector.value });
+    otroWrap.hidden = true;
     document.getElementById('ok').textContent = 'Gracias, ' + nombre.split(' ')[0] + '. Recibimos tu mensaje y te escribimos en horario laboral.';
     form.classList.add('sent');
     form.querySelectorAll('input:not([type=checkbox]),textarea').forEach(i => i.value = '');
