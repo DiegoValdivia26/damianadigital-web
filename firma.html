@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Firma de correo · Damiana Digital</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:#F3F4F1;color:#12231C;font:16px/1.6 Manrope,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.02em}
+p.s{color:#5E6862;margin:0 0 28px}
+.box{background:#fff;border-radius:20px;padding:32px;box-shadow:0 1px 0 #D9DCD5}
+button{margin-top:20px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#12231C;color:#F3F4F1;font:700 15px Manrope,Arial,sans-serif;cursor:pointer}
+button:focus-visible{outline:2.5px solid #C9961A;outline-offset:3px}
+#msg{margin-left:12px;font-weight:600;color:#8A6410}
+ol{color:#5E6862;padding-left:20px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>Firma de correo</h1>
+<p class="s">Para Gmail: copia la firma, pégala en Configuración → General → Firma y guarda.</p>
+<div class="box">
+<div id="firma">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#12231C">
+ <tr>
+  <td style="padding:0 18px 0 0;vertical-align:middle;border-right:2px solid #C9961A">
+   <a href="https://damianadigital.com/" style="text-decoration:none"><img src="https://damianadigital.com/assets/firma-logo.png" width="150" height="40" alt="Damiana Digital" style="display:block;width:150px;height:auto;border:0"></a>
+  </td>
+  <td style="padding:0 0 0 18px;vertical-align:middle;font-size:13px;line-height:19px">
+   <div style="font-size:15px;line-height:20px;font-weight:bold;color:#12231C">Diego Valdivia</div>
+   <div style="color:#8A6410;font-weight:bold;padding-bottom:6px">Founder · Damiana Digital</div>
+   <div><a href="https://wa.me/525535552641" style="color:#12231C;text-decoration:none">WhatsApp 55 3555 2641</a></div>
+   <div><a href="mailto:hola@damianadigital.com" style="color:#12231C;text-decoration:none">hola@damianadigital.com</a></div>
+   <div><a href="https://damianadigital.com/" style="color:#12231C;text-decoration:none;font-weight:bold">damianadigital.com</a></div>
+   <div style="padding-top:6px;color:#5E6862"><a href="https://www.instagram.com/damiana.digital/" style="color:#5E6862;text-decoration:none">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/damianaadigital/" style="color:#5E6862;text-decoration:none">Facebook</a> &nbsp;·&nbsp; La Paz, BCS</div>
+  </td>
+ </tr>
+</table>
+</div>
+</div>
+<button id="copy" type="button">Copiar firma</button><span id="msg" role="status"></span>
+<ol>
+<li>Da clic en <b>Copiar firma</b>.</li>
+<li>En Gmail abre <b>Configuración (engrane) → Ver todos los ajustes → General → Firma</b>.</li>
+<li>Crea una firma nueva, pega con <b>Cmd + V</b> y elige que se use en correos nuevos y respuestas.</li>
+<li>Baja hasta el final y da clic en <b>Guardar cambios</b>.</li>
+</ol>
+</main>
+<script>
+{
+const el = document.getElementById('firma'), msg = document.getElementById('msg');
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([el.innerHTML], { type: 'text/html' }), 'text/plain': new Blob([el.innerText], { type: 'text/plain' }) })]);
+    msg.textContent = 'Copiada. Ahora pégala en Gmail.';
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent = document.execCommand('copy') ? 'Copiada. Ahora pégala en Gmail.' : 'Selecciónala y copia con Cmd + C.';
+  }
+});
+}
+</script>
+</body>
+</html>
