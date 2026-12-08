@@ -263,7 +263,7 @@ p{margin:0}
 .ways span{color:var(--musgo);font-weight:500}
 .ways a:hover span{color:var(--florc)}
 form{background:var(--niebla);color:var(--monte);border-radius:28px;padding:clamp(24px,3.4vw,44px);display:grid;gap:18px}
-label{font-size:14px;font-weight:700;display:grid;gap:8px}
+label{font-size:14px;font-weight:700;display:grid;gap:8px;align-content:start}
 label[hidden]{display:none}
 input,select,textarea{font:500 16px Manrope,sans-serif;color:var(--monte);background:#fff;border:1.5px solid var(--concreto);border-radius:14px;padding:14px 16px;min-height:52px;width:100%;transition:border-color .3s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--flor)}
@@ -279,6 +279,10 @@ legend{font-size:14px;font-weight:700;margin-bottom:10px}
 form .btn{justify-self:start}
 .fine{font-size:13px;color:var(--piedra)}
 .err{margin:-6px 0 0;font-size:14px;font-weight:600;color:#9A3B1E}.err:empty{display:none}
+.tel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.tel select{width:auto;padding-right:8px}
+.sug{justify-self:start;border:0;background:none;padding:2px 0;font:600 13.5px Manrope,sans-serif;color:var(--ocre);cursor:pointer;text-decoration:underline;min-height:32px}
+.sug[hidden]{display:none}
 .ok{display:none;padding:16px;border-radius:14px;background:var(--salvia);font-weight:600}
 form.sent .ok{display:block}
 
@@ -496,7 +500,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   </div>
   <form id="form-contacto" name="contacto" class="rv" novalidate data-form="contacto">
    <div class="two"><label>Nombre<input name="nombre" id="f-nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" id="f-empresa" autocomplete="organization"></label></div>
-   <div class="two"><label>WhatsApp o teléfono<input name="telefono" id="f-telefono" type="tel" inputmode="tel" autocomplete="tel"></label><label>Correo<input name="correo" id="f-correo" type="email" autocomplete="email"></label></div>
+   <div class="two"><label for="f-telefono">WhatsApp o teléfono<span class="tel"><select name="pais" id="f-pais" aria-label="Código de país"></select><input name="telefono" id="f-telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10 dígitos"></span></label><label>Correo<input name="correo" id="f-correo" type="email" autocomplete="email" spellcheck="false"><button type="button" class="sug" id="sug" hidden></button></label></div>
    <p class="err" id="err" role="alert"></p>
    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <fieldset><legend>¿Qué necesitas?</legend><div class="pills">
@@ -615,6 +619,37 @@ const form = document.getElementById('form-contacto');
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : '#contacto';
 ['wa','wa-footer'].forEach(id => { const a = document.getElementById(id); a.href = waLink('Hola, me interesa platicar con Damiana Digital.'); if (WA_NUMBER) { a.target = '_blank'; a.rel = 'noopener'; } });
 const LOADED = Date.now();
+// Teléfono: código de país + longitud nacional esperada [mín, máx]
+const PAISES = [['MX','+52',10,10],['US','+1',10,10],['CA','+1',10,10],['ES','+34',9,9],['CO','+57',10,10],['AR','+54',10,11],['CL','+56',9,9],['PE','+51',9,9],['GT','+502',8,8],['CR','+506',8,8],['PA','+507',7,8],['EC','+593',9,9],['BR','+55',10,11],['GB','+44',10,10],['DE','+49',10,11],['FR','+33',9,9],['IT','+39',9,10],['Otro','+',7,15]];
+const flag = c => c.length === 2 ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : '🌐';
+form.pais.innerHTML = PAISES.map((p, i) => `<option value="${i}">${flag(p[0])} ${p[1] === '+' ? 'Otro' : p[1]}</option>`).join('');
+form.pais.addEventListener('change', () => { const p = PAISES[form.pais.value]; form.telefono.placeholder = p[0] === 'Otro' ? 'Con código de país' : (p[2] === p[3] ? p[2] : p[2] + '–' + p[3]) + ' dígitos'; });
+const telefonoIntl = () => {
+  const p = PAISES[form.pais.value]; let d = form.telefono.value.replace(/\D/g, '');
+  if (!d) return { ok: true, v: '' };
+  if (p[0] === 'Otro') return { ok: d.length >= 8 && d.length <= 15, v: '+' + d };
+  const cc = p[1].slice(1);
+  if (d.length > p[3] && d.startsWith(cc)) d = d.slice(cc.length);
+  if (p[0] === 'MX' && d.length === 11 && d[0] === '1') d = d.slice(1);
+  return { ok: d.length >= p[2] && d.length <= p[3], v: p[1] + ' ' + d };
+};
+// Correo: sugerencia si el dominio parece mal escrito
+const DOMS = ['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.com.mx','icloud.com','live.com','live.com.mx','hotmail.es','prodigy.net.mx','me.com','protonmail.com'];
+const lev = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let prev = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; } } return m[b.length]; };
+const sug = document.getElementById('sug');
+const sugerir = () => {
+  const v = form.correo.value.trim().toLowerCase(), at = v.lastIndexOf('@'); sug.hidden = true;
+  if (at < 1) return;
+  let dom = v.slice(at + 1).replace(/\.(con|cpm|vom|comm|cim)$/, '.com');
+  if (DOMS.includes(dom) && dom === v.slice(at + 1)) return;
+  let best = dom, d = DOMS.includes(dom) ? 0 : 3;
+  DOMS.forEach(x => { const k = lev(dom, x); if (k < d) { d = k; best = x; } });
+  const fix = v.slice(0, at + 1) + best;
+  if (fix !== v && (d <= 2)) { sug.textContent = '¿Quisiste decir ' + fix + '?'; sug.dataset.v = fix; sug.hidden = false; }
+};
+form.correo.addEventListener('blur', sugerir);
+form.correo.addEventListener('input', () => { sug.hidden = true; });
+sug.addEventListener('click', () => { form.correo.value = sug.dataset.v; sug.hidden = true; form.correo.focus(); });
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxw95ikTLVUx4T257heragNyz1XkJQNWi1pX6Tru8g4rQJc_zg5ktR6DAchEPFUEcJSHg/exec'; // URL de la app web de Google Apps Script (termina en /exec)
 const otroWrap = document.getElementById('otro-wrap');
 form.sector.addEventListener('change', () => { otroWrap.hidden = form.sector.value !== 'Otro'; if (!otroWrap.hidden) form.sector_otro.focus(); });
@@ -623,8 +658,9 @@ const btn = document.getElementById('form-contacto-enviar'), err = document.getE
 form.addEventListener('submit', async e => {
   e.preventDefault();
   err.textContent = '';
-  const nombre = form.nombre.value.trim(), tel = form.telefono.value.trim(), correo = form.correo.value.trim();
+  const nombre = form.nombre.value.trim(), t = telefonoIntl(), tel = t.v, correo = form.correo.value.trim();
   if (!nombre) { err.textContent = 'Escribe tu nombre.'; form.nombre.focus(); return; }
+  if (!t.ok) { err.textContent = 'Revisa tu número: para ' + form.pais.selectedOptions[0].textContent.trim() + ' son ' + form.telefono.placeholder + '.'; form.telefono.focus(); return; }
   if (!tel && !correo) { err.textContent = 'Déjanos un teléfono o un correo para responderte.'; form.telefono.focus(); return; }
   if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { err.textContent = 'Revisa tu correo.'; form.correo.focus(); return; }
   const needs = [...form.querySelectorAll('input[name=n]:checked')].map(i => i.value).join(', ') || 'Por definir';
