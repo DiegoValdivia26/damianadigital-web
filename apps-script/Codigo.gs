@@ -8,7 +8,8 @@ const CAMPOS = ['nombre', 'empresa', 'telefono', 'correo', 'necesita', 'sector',
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.website) return salida_(); // trampa para bots
+  const motivo = filtro_(p);
+  if (motivo) { guardarFiltrado_(p, motivo); return salida_(); } // bots y spam: no avisa por correo
   const limpio = k => {
     const v = String(p[k] || '').slice(0, 2000);
     return /^[=+\-@]/.test(v) ? "'" + v : v; // evita fórmulas en la hoja
@@ -52,4 +53,37 @@ function doGet() { return salida_(); }
 
 function salida_() {
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------- Protección contra bots y spam ----------
+function filtro_(p) {
+  if (p.website) return 'trampa';
+  if (p.tk !== 'dd-web-1') return 'sin token';
+  if (Number(p.t || 0) < 3) return 'muy rápido';
+  const nombre = String(p.nombre || '').trim();
+  if (nombre.length < 2 || nombre.length > 80) return 'nombre';
+  const digitos = String(p.telefono || '').replace(/\D/g, '');
+  const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.correo || '');
+  if (!correoOk && digitos.length < 8) return 'sin contacto válido';
+  const texto = [p.nombre, p.empresa, p.mensaje].join(' ');
+  if ((texto.match(/https?:\/\/|www\./gi) || []).length > 1) return 'enlaces';
+  if (/[\u0400-\u04FF\u4E00-\u9FFF]/.test(texto)) return 'alfabeto';
+  const cache = CacheService.getScriptCache();
+  const clave = 'c_' + (digitos || String(p.correo).toLowerCase());
+  if (cache.get(clave)) return 'repetido';
+  cache.put(clave, '1', 600); // mismo contacto: 1 envío cada 10 min
+  const hora = 'h_' + Utilities.formatDate(new Date(), 'GMT', 'yyyyMMddHH');
+  const n = Number(cache.get(hora) || 0) + 1;
+  cache.put(hora, String(n), 3600);
+  if (n > 30) return 'demasiados por hora';
+  return '';
+}
+
+function guardarFiltrado_(p, motivo) {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const hoja = libro.getSheetByName('Filtrados') || libro.insertSheet('Filtrados');
+  if (hoja.getLastRow() === 0) hoja.appendRow(['Fecha', 'Motivo', 'Nombre', 'Teléfono', 'Correo', 'Mensaje']);
+  if (hoja.getLastRow() > 2000) return;
+  const v = x => { x = String(x || '').slice(0, 500); return /^[=+\-@]/.test(x) ? "'" + x : x; };
+  hoja.appendRow([new Date(), motivo, v(p.nombre), v(p.telefono), v(p.correo), v(p.mensaje)]);
 }
