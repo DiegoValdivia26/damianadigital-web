@@ -341,14 +341,14 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   <nav aria-label="Principal"><ul>
    <li><a href="#servicios">Servicios</a></li><li><a href="#casos">Casos</a></li><li><a href="#metodo">Método</a></li><li><a href="#contacto">Contacto</a></li>
   </ul></nav>
-  <a class="btn" href="#contacto">Platiquemos <span class="ar">→</span></a>
+  <a class="btn" href="#contacto" data-track="cta_click" data-label="nav">Platiquemos <span class="ar">→</span></a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
  </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
  <button class="close" id="close" aria-label="Cerrar menú">×</button>
  <a href="#servicios">Servicios</a><a href="#casos">Casos</a><a href="#metodo">Método</a>
- <a class="btn" href="#contacto">Platiquemos <span class="ar">→</span></a>
+ <a class="btn" href="#contacto" data-track="cta_click" data-label="menu_movil">Platiquemos <span class="ar">→</span></a>
 </div>
 
 <main>
@@ -357,7 +357,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   <div>
    <h1 id="h1">Campañas y sitios web que se <em>miden</em> desde el primer día.</h1>
    <p class="lead">Somos una agencia de performance y desarrollo web en La Paz, Baja California Sur. Planeamos con tiempo, medimos todo y te explicamos a dónde se va cada peso de tu pauta.</p>
-   <div class="cta"><a class="btn" href="#contacto">Platiquemos tu proyecto <span class="ar">→</span></a><a class="btn ghost" href="#casos">Ver resultados</a></div>
+   <div class="cta"><a class="btn" href="#contacto" data-track="cta_click" data-label="hero">Platiquemos tu proyecto <span class="ar">→</span></a><a class="btn ghost" href="#casos" data-track="cta_click" data-label="hero_casos">Ver resultados</a></div>
    <p class="where"><i></i>La Paz, BCS · Trabajamos con marcas en todo México</p>
   </div>
   <div class="stage" aria-hidden="true">
@@ -470,13 +470,13 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
    <h2>Cuéntanos qué quieres lograr.</h2>
    <p class="lead" style="margin-top:22px">Respondemos en horario laboral, de lunes a viernes. La primera llamada es para entender tu negocio; la propuesta llega después, por escrito.</p>
    <div class="ways">
-    <a href="#" id="wa">WhatsApp <span>Escríbenos →</span></a>
-    <a href="mailto:hola@damianadigital.com">Correo <span>hola@damianadigital.com</span></a>
+    <a href="#" id="wa" data-track="contact_whatsapp" data-label="contacto">WhatsApp <span>Escríbenos →</span></a>
+    <a href="mailto:hola@damianadigital.com" data-track="contact_email" data-label="contacto">Correo <span>hola@damianadigital.com</span></a>
     <div>Oficina <span>La Paz, Baja California Sur</span></div>
    </div>
    <div class="fnd"><div class="av" aria-hidden="true">DV</div><div><b>Diego Valdivia</b><span>Founder · Equipo de estrategia, medios, diseño y desarrollo en La Paz</span></div></div>
   </div>
-  <form id="form" class="rv" novalidate>
+  <form id="form-contacto" name="contacto" class="rv" novalidate data-form="contacto">
    <div class="two"><label>Nombre<input name="nombre" id="f-nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" id="f-empresa" autocomplete="organization"></label></div>
    <fieldset><legend>¿Qué necesitas?</legend><div class="pills">
     <input type="checkbox" id="n1" name="n" value="Performance"><label for="n1">Performance</label>
@@ -486,7 +486,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
    </div></fieldset>
    <label>Sector<select name="sector" id="f-sector"><option>Inmobiliario</option><option>Hotel o turismo</option><option>Restaurante o comercio</option><option>Ecommerce</option><option>Otro</option></select></label>
    <label>Cuéntanos un poco más<textarea name="msg" id="f-msg" placeholder="Qué vendes, qué te gustaría lograr y para cuándo."></textarea></label>
-   <button class="btn ink" type="submit">Enviar por WhatsApp <span class="ar">→</span></button>
+   <button class="btn ink" type="submit" id="form-contacto-enviar">Enviar por WhatsApp <span class="ar">→</span></button>
    <p class="ok" role="status" id="ok"></p>
    <p class="fine">Usamos tus datos solo para responderte. Consulta nuestro <a href="privacidad.html">aviso de privacidad</a>.</p>
   </form>
@@ -499,7 +499,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   <div class="top">
    <div><svg class="logo-n" viewBox="-0.5 -0.5 301.98 80.39" role="img" aria-label="Damiana Digital"><use href="#logo"/></svg><p>Performance, websites y community.<br>La Paz, Baja California Sur, México.</p></div>
    <div><b>Agencia</b><a href="#servicios">Servicios</a><a href="#casos">Casos</a><a href="#metodo">Método</a></div>
-   <div><b>Contacto</b><a href="#contacto">WhatsApp</a><a href="mailto:hola@damianadigital.com">hola@damianadigital.com</a><a href="https://instagram.com/damiana.digital">Instagram</a></div>
+   <div><b>Contacto</b><a href="#contacto">WhatsApp</a><a href="mailto:hola@damianadigital.com" data-track="contact_email" data-label="footer">hola@damianadigital.com</a><a href="https://instagram.com/damiana.digital">Instagram</a></div>
    <div><b>Legal</b><a href="privacidad.html">Aviso de privacidad</a></div>
   </div>
   <div class="bot"><span>© 2026 Damiana Digital</span><span>Hecho en La Paz</span></div>
@@ -509,6 +509,17 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 
 <script>
 {
+// Medición: cada evento va a dataLayer (GTM) y, si existen, a gtag (GA4) y fbq (pixel de Meta).
+window.dataLayer = window.dataLayer || [];
+const META = { generate_lead: 'Lead', contact_whatsapp: 'Contact', contact_email: 'Contact' };
+const track = (event, params = {}) => {
+  window.dataLayer.push({ event, ...params });
+  if (typeof window.gtag === 'function') window.gtag('event', event, params);
+  if (typeof window.fbq === 'function') META[event] ? window.fbq('track', META[event], params) : window.fbq('trackCustom', event, params);
+};
+document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track, { label: a.dataset.label || '' }); });
+let formStarted = false;
+document.addEventListener('focusin', e => { if (!formStarted && e.target.closest('#form-contacto')) { formStarted = true; track('form_start', { form_id: 'contacto' }); } });
 const WA_NUMBER = ''; // TODO: número de WhatsApp de la agencia, formato 52612XXXXXXX
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -574,7 +585,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 // contact form → WhatsApp
-const form = document.getElementById('form');
+const form = document.getElementById('form-contacto');
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : '#contacto';
 document.getElementById('wa').href = waLink('Hola, me interesa platicar con Damiana Digital.');
 form.addEventListener('submit', e => {
@@ -583,6 +594,7 @@ form.addEventListener('submit', e => {
   if (!nombre) { form.nombre.focus(); form.nombre.style.borderColor = '#C9961A'; return; }
   const needs = [...form.querySelectorAll('input[name=n]:checked')].map(i => i.value).join(', ') || 'Por definir';
   const txt = `Hola, soy ${nombre}${form.empresa.value.trim() ? ' de ' + form.empresa.value.trim() : ''}.\nNecesito: ${needs}.\nSector: ${form.sector.value}.\n${form.msg.value.trim()}`;
+  track('generate_lead', { form_id: 'contacto', servicio: needs, sector: form.sector.value });
   if (WA_NUMBER) window.open(waLink(txt), '_blank', 'noopener');
   document.getElementById('ok').textContent = WA_NUMBER ? 'Listo. Se abrió WhatsApp con tu mensaje; solo falta enviarlo.' : 'Gracias. Muy pronto activaremos este formulario; mientras, escríbenos a hola@damianadigital.com.';
   form.classList.add('sent');
