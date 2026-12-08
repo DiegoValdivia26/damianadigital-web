@@ -531,11 +531,15 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 {
 // Medición: cada evento va a dataLayer (GTM) y, si existen, a gtag (GA4) y fbq (pixel de Meta).
 window.dataLayer = window.dataLayer || [];
-const META = { generate_lead: 'Lead', contact_whatsapp: 'Contact', contact_email: 'Contact' };
+// Meta: eventos estándar para conversiones y nombres personalizados fijos para lo demás.
+const META = { generate_lead: ['track', 'Lead'], contact_whatsapp: ['track', 'Contact'], contact_email: ['track', 'Contact'], form_start: ['trackCustom', 'FormStart'], cta_click: ['trackCustom', 'CTAClick'], social_click: ['trackCustom', 'SocialClick'] };
 const track = (event, params = {}) => {
-  window.dataLayer.push({ event, ...params });
-  if (typeof window.gtag === 'function') window.gtag('event', event, params);
-  if (typeof window.fbq === 'function') META[event] ? window.fbq('track', META[event], params) : window.fbq('trackCustom', event, params);
+  if (!event) return;
+  const clean = {}; Object.entries(params).forEach(([k, v]) => { if (v !== '' && v != null) clean[k] = String(v); });
+  window.dataLayer.push({ event, ...clean });
+  if (typeof window.gtag === 'function') window.gtag('event', event, clean);
+  const m = META[event];
+  if (m && typeof window.fbq === 'function') window.fbq(m[0], m[1], clean);
 };
 document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a) track(a.dataset.track, { label: a.dataset.label || '' }); });
 let formStarted = false;
