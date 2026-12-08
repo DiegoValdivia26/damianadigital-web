@@ -277,6 +277,7 @@ legend{font-size:14px;font-weight:700;margin-bottom:10px}
 .pills input:focus-visible+label{outline:2.5px solid var(--flor);outline-offset:2px}
 form .btn{justify-self:start}
 .fine{font-size:13px;color:var(--piedra)}
+.err{margin:-6px 0 0;font-size:14px;font-weight:600;color:#9A3B1E}.err:empty{display:none}
 .ok{display:none;padding:16px;border-radius:14px;background:var(--salvia);font-weight:600}
 form.sent .ok{display:block}
 
@@ -494,6 +495,9 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   </div>
   <form id="form-contacto" name="contacto" class="rv" novalidate data-form="contacto">
    <div class="two"><label>Nombre<input name="nombre" id="f-nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" id="f-empresa" autocomplete="organization"></label></div>
+   <div class="two"><label>WhatsApp o teléfono<input name="telefono" id="f-telefono" type="tel" inputmode="tel" autocomplete="tel"></label><label>Correo<input name="correo" id="f-correo" type="email" autocomplete="email"></label></div>
+   <p class="err" id="err" role="alert"></p>
+   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <fieldset><legend>¿Qué necesitas?</legend><div class="pills">
     <input type="checkbox" id="n1" name="n" value="Performance"><label for="n1">Performance</label>
     <input type="checkbox" id="n2" name="n" value="Website"><label for="n2">Website</label>
@@ -502,7 +506,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
    </div></fieldset>
    <label>Sector<select name="sector" id="f-sector"><option>Inmobiliario</option><option>Hotel o turismo</option><option>Restaurante o comercio</option><option>Ecommerce</option><option>Otro</option></select></label>
    <label>Cuéntanos un poco más<textarea name="msg" id="f-msg" placeholder="Qué vendes, qué te gustaría lograr y para cuándo."></textarea></label>
-   <button class="btn ink" type="submit" id="form-contacto-enviar">Enviar por WhatsApp <span class="ar">→</span></button>
+   <button class="btn ink" type="submit" id="form-contacto-enviar">Enviar <span class="ar">→</span></button>
    <p class="ok" role="status" id="ok"></p>
    <p class="fine">Usamos tus datos solo para responderte. Consulta nuestro <a href="privacidad.html">aviso de privacidad</a>.</p>
   </form>
@@ -604,16 +608,31 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 const form = document.getElementById('form-contacto');
 const waLink = (txt) => WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}` : '#contacto';
 document.getElementById('wa').href = waLink('Hola, me interesa platicar con Damiana Digital.');
-form.addEventListener('submit', e => {
+const FORM_ENDPOINT = ''; // URL de la app web de Google Apps Script (termina en /exec)
+const btn = document.getElementById('form-contacto-enviar'), err = document.getElementById('err');
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const nombre = form.nombre.value.trim();
-  if (!nombre) { form.nombre.focus(); form.nombre.style.borderColor = '#C9961A'; return; }
+  err.textContent = '';
+  const nombre = form.nombre.value.trim(), tel = form.telefono.value.trim(), correo = form.correo.value.trim();
+  if (!nombre) { err.textContent = 'Escribe tu nombre.'; form.nombre.focus(); return; }
+  if (!tel && !correo) { err.textContent = 'Déjanos un teléfono o un correo para responderte.'; form.telefono.focus(); return; }
+  if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { err.textContent = 'Revisa tu correo.'; form.correo.focus(); return; }
   const needs = [...form.querySelectorAll('input[name=n]:checked')].map(i => i.value).join(', ') || 'Por definir';
-  const txt = `Hola, soy ${nombre}${form.empresa.value.trim() ? ' de ' + form.empresa.value.trim() : ''}.\nNecesito: ${needs}.\nSector: ${form.sector.value}.\n${form.msg.value.trim()}`;
-  track('generate_lead', { form_id: 'contacto', servicio: needs, sector: form.sector.value });
-  if (WA_NUMBER) window.open(waLink(txt), '_blank', 'noopener');
-  document.getElementById('ok').textContent = WA_NUMBER ? 'Listo. Se abrió WhatsApp con tu mensaje; solo falta enviarlo.' : 'Gracias. Muy pronto activaremos este formulario; mientras, escríbenos a hola@damianadigital.com.';
-  form.classList.add('sent');
+  if (form.website.value) { form.classList.add('sent'); return; }
+  if (!FORM_ENDPOINT) { err.textContent = 'El formulario está en configuración. Escríbenos a hola@damianadigital.com.'; return; }
+  const data = new URLSearchParams({ nombre, empresa: form.empresa.value.trim(), telefono: tel, correo, necesita: needs, sector: form.sector.value, mensaje: form.msg.value.trim(), pagina: location.href });
+  btn.disabled = true; btn.firstChild.textContent = 'Enviando… ';
+  try {
+    await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
+    track('generate_lead', { form_id: 'contacto', servicio: needs, sector: form.sector.value });
+    document.getElementById('ok').textContent = 'Gracias, ' + nombre.split(' ')[0] + '. Recibimos tu mensaje y te escribimos en horario laboral.';
+    form.classList.add('sent');
+    form.querySelectorAll('input:not([type=checkbox]),textarea').forEach(i => i.value = '');
+    form.querySelectorAll('input[type=checkbox]').forEach(i => i.checked = false);
+  } catch (x) {
+    err.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos a hola@damianadigital.com.';
+  }
+  btn.disabled = false; btn.firstChild.textContent = 'Enviar ';
 });
 }
 </script>
