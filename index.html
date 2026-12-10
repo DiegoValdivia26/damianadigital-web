@@ -100,7 +100,8 @@ p{margin:0}
 .menu.open{transform:none;visibility:visible}
 .menu a{font-size:34px;font-weight:700;text-decoration:none;padding:6px 0;letter-spacing:-.02em}
 .menu .close{position:absolute;top:16px;right:max(5vw,20px);width:44px;height:44px;border:0;background:none;color:inherit;font-size:30px;cursor:pointer}
-.menu .btn{margin-top:auto;align-self:flex-start}
+.menu .btn{margin-top:auto;align-self:flex-start;padding:0 28px;min-height:56px;font-size:18px;letter-spacing:0}
+.menu .quiz{color:var(--florc)}
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:center;overflow:hidden;padding:120px 0 0}
@@ -113,6 +114,11 @@ p{margin:0}
 .hero h1 em{font-style:normal;color:var(--florc)}
 .hero .lead{margin-bottom:38px}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
+.quizlink{display:inline-block;margin-top:18px;font-size:15px;color:var(--musgo);text-decoration:none}.quizlink b{color:var(--florc);font-weight:700}.quizlink:hover b{text-decoration:underline}
+.quizband{background:var(--florc);padding:clamp(34px,4vw,52px) 0}
+.qb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center}
+.qb>svg{width:64px;height:64px;color:var(--monte)}.qb h2{font-size:clamp(26px,3.2vw,38px)}.qb p{margin-top:8px;max-width:60ch}
+@media(max-width:760px){.qb{grid-template-columns:minmax(0,1fr)}.qb>svg{width:44px;height:44px}.qb .btn{justify-self:start}}
 .where{margin-top:54px;font-size:14px;color:var(--musgo);display:flex;align-items:center;gap:10px}
 .where i{width:8px;height:8px;border-radius:50%;background:var(--florc);box-shadow:0 0 0 0 rgba(240,190,60,.6);animation:ping 2.6s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(240,190,60,0)}100%{box-shadow:0 0 0 0 rgba(240,190,60,0)}}
@@ -368,6 +374,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 <div class="menu" id="menu" aria-hidden="true">
  <button class="close" id="close" aria-label="Cerrar menú">×</button>
  <a href="#servicios">Servicios</a><a href="#casos">Casos</a><a href="#metodo">Método</a>
+ <a class="quiz" href="/diagnostico/" data-track="cta_click" data-label="menu_movil_diagnostico">Diagnóstico gratis</a>
  <a class="btn" href="#contacto" data-track="cta_click" data-label="menu_movil">Platiquemos <span class="ar">→</span></a>
 </div>
 
@@ -378,6 +385,7 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
    <h1 id="h1">Campañas y sitios web que se <em>miden</em> desde el primer día.</h1>
    <p class="lead">Somos una agencia de performance y desarrollo web en La Paz, Baja California Sur. Planeamos cada campaña, medimos todo y te explicamos a dónde se va cada peso de tu pauta.</p>
    <div class="cta"><a class="btn" href="#contacto" data-track="cta_click" data-label="hero">Platiquemos tu proyecto <span class="ar">→</span></a><a class="btn ghost" href="#casos" data-track="cta_click" data-label="hero_casos">Ver resultados</a></div>
+   <a class="quizlink" href="/diagnostico/" data-track="cta_click" data-label="hero_diagnostico">¿No sabes por dónde empezar? <b>Haz el diagnóstico gratis →</b></a>
    <p class="where"><i></i>La Paz, BCS · Trabajamos con marcas en todo México</p>
   </div>
   <div class="stage" aria-hidden="true">
@@ -424,7 +432,15 @@ footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
  </div>
 </section>
 
-
+<section class="quizband" aria-label="Diagnóstico gratis">
+ <div class="wrap">
+  <div class="qb rv">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#petals" fill="currentColor"/></svg>
+   <div><h2>¿Qué necesita tu negocio?</h2><p>Contesta 7 preguntas en 2 minutos y te decimos por dónde empezar. Al final eliges un regalo: una consultoría, una revisión de tu página o ideas de anuncios.</p></div>
+   <a class="btn ink" href="/diagnostico/" data-track="cta_click" data-label="home_banda_diagnostico">Hacer el diagnóstico <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
 
 <section class="band" id="casos">
  <div class="wrap">
