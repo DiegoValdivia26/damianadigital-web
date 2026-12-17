@@ -79,7 +79,7 @@ footer{font-size:13px;color:var(--piedra);text-align:center;padding:16px}footer 
 <header><a href="/" aria-label="Damiana Digital, inicio"><svg class="logo-n" viewBox="-0.5 -0.5 301.98 80.39"><use href="#logo"/></svg></a></header>
 <div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <main id="app" aria-live="polite"><noscript>Para usar el diagnóstico activa JavaScript, o escríbenos a hola@damianadigital.com.</noscript></main>
-<footer>© 2026 Damiana Digital · La Paz, BCS · <a href="/privacidad.html">Aviso de privacidad</a></footer>
+<footer>© 2026 Damiana Digital · <a href="/privacidad.html">Aviso de privacidad</a></footer>
 <script>
 {
 // ---------- Medición: dataLayer (GTM) + gtag (GA4 directo) + fbq (pixel directo) ----------
@@ -114,18 +114,18 @@ const Q=[
 ];
 // vende: servicio al que lleva cada regalo (solo para la hoja, el cliente no lo ve)
 const GIFT=[
-{t:'Tu consultoría gratis',vende:'servicio de su resultado',d:b=>`30 minutos por videollamada o en persona en La Paz. Revisamos ${b} y te decimos qué haríamos, paso a paso.`},
+{t:'Tu consultoría gratis',vende:'servicio de su resultado',d:b=>`30 minutos por videollamada o en persona. Revisamos ${b} y te decimos qué haríamos, paso a paso.`},
 {t:'Revisión gratis de tu página y WhatsApp',vende:'sitio o arreglo de sitio',d:b=>`Probamos la página de ${b} en el celular, tu botón de WhatsApp, tu correo y tus formularios, y te mandamos qué arreglar.`},
 {t:'3 ideas de anuncios para ti',vende:'anuncios (performance)',d:b=>`Te preparamos 3 ideas de anuncio pensadas para ${b}: qué decir, a quién mostrarlo y qué imagen usar.`},
 {t:'Revisión gratis de tu ficha de Google',vende:'Google y ficha de Maps',d:b=>`Revisamos cómo aparece ${b} en Google y Maps contra 2 negocios parecidos: horarios, fotos y reseñas, y te decimos qué cambiar.`},
 {t:'Tu mes de publicaciones',vende:'community (redes)',d:b=>`Te mandamos 8 ideas de publicación para ${b} durante un mes: tema, texto corto y qué foto o video usar.`}];
 const ORDER=['web','fix','ads','google','social'];
 const R={
-web:{door:'Sitio básico',t:'Tu negocio necesita su propia casa en internet',p:n=>`Hoy quien busca un ${n} en La Paz no tiene dónde conocerte antes de escribirte. Una página clara hace que te elijan a ti.`,
+web:{door:'Sitio básico',t:'Tu negocio necesita su propia casa en internet',p:n=>`Hoy quien busca un ${n} en tu ciudad no tiene dónde conocerte antes de escribirte. Una página clara hace que te elijan a ti.`,
 s:['Una página sencilla con lo que ofreces, fotos reales y cómo llegar.','Un botón de WhatsApp que sí funcione desde el celular.','Que aparezcas en Google cuando te busquen por tu nombre o tu giro.'],short:'tener tu propia página'},
 fix:{door:'Arreglar sitio y WhatsApp',t:'Tu página puede estar perdiendo clientes sin que te enteres',p:()=>`Una página lenta, con datos viejos o un botón de WhatsApp que falla hace que el cliente se vaya con el de al lado.`,
 s:['Revisamos que abra rápido y se vea bien en el celular.','Probamos tu WhatsApp, tu correo y tus formularios, uno por uno.','Corregimos lo que espanta a un cliente: textos, fotos y datos viejos.'],short:'poner al día tu página'},
-google:{door:'Google y ficha de Maps',t:'Te están buscando en Google y encuentran a otro',p:n=>`Antes de llamarte, la gente busca «${n} en La Paz». Si tu ficha y tu página no están al día, gana el que sí lo está.`,
+google:{door:'Google y ficha de Maps',t:'Te están buscando en Google y encuentran a otro',p:n=>`Antes de llamarte, la gente busca «${n} cerca de mí». Si tu ficha y tu página no están al día, gana el que sí lo está.`,
 s:['Ponemos al día tu ficha de Google: horarios, fotos y reseñas.','Hacemos que tu página diga lo que la gente busca.','Si conviene, anuncios en Google para salir primero.'],short:'salir en Google'},
 ads:{door:'Anuncios que traen mensajes',t:'Tus anuncios pueden traerte mensajes, no solo likes',p:()=>`Muchos negocios pagan anuncios cada mes sin saber cuántos clientes les traen. Se puede saber, y se puede mejorar.`,
 s:['Anuncios pensados para que te escriban por WhatsApp.','Contamos cuántos mensajes y clientes te trae lo que inviertes.','Cada 15 días te decimos qué funcionó y qué sigue, en palabras claras.'],short:'anuncios que traigan mensajes'},
