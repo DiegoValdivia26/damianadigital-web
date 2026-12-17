@@ -199,6 +199,12 @@ a:hover .roll i,button:hover .roll i,a:focus-visible .roll i{transform:translate
 .kp b{display:block;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;color:var(--florc);line-height:1.1;white-space:nowrap}
 .kp span{font-size:14px;color:var(--musgo)}
 .case .note{margin-top:22px;font-size:13px;color:var(--musgo)}
+.tz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,80px);padding-top:clamp(40px,6vw,70px);border-top:1px solid var(--line)}
+.tz .num{font-size:clamp(90px,13vw,210px)}
+.tz .what{font-size:clamp(17px,1.4vw,20px);font-weight:600;margin-top:18px;max-width:32ch}
+.tz .lab{margin-top:10px}
+.tzgo{margin-top:clamp(40px,5vw,64px)}
+@media(max-width:860px){.tz{grid-template-columns:minmax(0,1fr)}}
 .exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:clamp(40px,5vw,60px) 0 0;border-top:1px solid var(--line)}
 .exp .v{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.95}
 .exp .v span{white-space:nowrap}.exp .v em{font-style:normal;color:var(--florc)}
@@ -394,26 +400,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--florc)}
 
 <section class="sec" id="casos">
  <div class="wrap">
-  <div class="shead rv"><h2>Resultados con<br>nombre y apellido.</h2><div><p>Dos proyectos recientes de performance. Mismas reglas que con cualquier cliente: medir bien primero, después escalar.</p><a class="tjlink" href="trabajos/" data-track="cta_click" data-label="casos_trabajos"><span class="roll" data-r>Ver trabajos</span><b>→</b></a></div></div>
-  <article class="case rv">
-   <div><div class="num"><span data-n="36">−36</span><sup>%</sup></div><p class="what">costo por depósito, de julio a septiembre</p></div>
-   <div><div class="who"><b>PlayCity</b><span class="lab">Casino y apuestas · Jun–sep 2026</span></div>
-    <div class="kp"><div><b>+26%</b><span>primeros depósitos con la misma inversión</span></div><div><b>−25%</b><span>costo por registro en Meta en un mes</span></div></div>
-    <p class="note">Meta, Google y TikTok · GA4 server-side</p></div>
-  </article>
-  <article class="case rv">
-   <div><div class="num"><span data-n="44">−44</span><sup>%</sup></div><p class="what">costo por cliente nuevo en México, con 29% menos inversión en Meta</p></div>
-   <div><div class="who"><b>Monkey Hands</b><span class="lab">Grips deportivos · MX, EE. UU. y Europa</span></div>
-    <div class="kp"><div><b>4.3x</b><span>ROAS en Mercado Libre Ads</span></div><div><b>5.5 → 6.7</b><span>MER en Estados Unidos, de junio a julio</span></div></div>
-    <p class="note">Shopify · Meta Ads · Mercado Libre Ads · Amazon · Klaviyo</p></div>
-  </article>
-  <div class="exp rv">
-   <div><div class="v"><span>$30 mil</span> <em><span>a $16 M</span></em></div><p>Presupuestos mensuales en medios que ha manejado nuestro equipo, para marcas de México y Latinoamérica, también a través de agencias como Levely, Publicis y Corebiz.</p></div>
-   <div class="logos" aria-label="Marcas con las que ha trabajado el equipo">
-    <div class="row"><span>Ópticas Devlyn</span><span>L’Oréal México</span><span>Librerías Gandhi</span><span>Miniso</span><span>Sally Beauty</span><span>Aldo Conti</span><span>Ópticas Devlyn</span><span>L’Oréal México</span><span>Librerías Gandhi</span><span>Miniso</span><span>Sally Beauty</span><span>Aldo Conti</span></div>
-    <div class="row"><span>Chilli Beans</span><span>Shasa</span><span>Diunsa</span><span>Loft</span><span>Joyas Citlali</span><span>Luna Segura</span><span>Chilli Beans</span><span>Shasa</span><span>Diunsa</span><span>Loft</span><span>Joyas Citlali</span><span>Luna Segura</span></div>
-   </div>
+  <div class="shead rv"><h2>Resultados con<br>nombre y apellido.</h2><p>Dos proyectos recientes de performance. Mismas reglas que con cualquier cliente: medir bien primero, después escalar.</p></div>
+  <div class="tz">
+   <div class="rv"><div class="num"><span data-n="44">−44</span><sup>%</sup></div><p class="what">costo por cliente nuevo en México, con 29% menos inversión en Meta</p><p class="lab"><b>Monkey Hands</b> · Grips deportivos</p></div>
+   <div class="rv"><div class="num"><span data-n="36">−36</span><sup>%</sup></div><p class="what">costo por depósito, de julio a septiembre</p><p class="lab"><b>PlayCity</b> · Casino y apuestas</p></div>
   </div>
+  <div class="tzgo rv"><a class="pill" href="trabajos/" data-track="cta_click" data-label="casos_trabajos"><span class="roll" data-r>Ver trabajos</span><span class="go">→</span></a></div>
   <a class="next" href="#metodo"><span class="lab">Siguiente</span><strong>Método <b>→</b></strong></a>
  </div>
 </section>
