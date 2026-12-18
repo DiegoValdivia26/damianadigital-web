@@ -80,7 +80,7 @@ const Visual: React.FC<{beat: Beat}> = ({beat}) => {
           <div style={{position: 'absolute', left: 200, right: -220, bottom: -190, height: 340, borderRadius: '50%', background: C.monte}} />
         </div>
         <div style={{position: 'absolute', left: 60, top: 260, transform: `scale(${2.6 - 1.6 * st}) rotate(${-10 * st}deg)`, opacity: st > 0.02 ? 1 : 0}}>
-          <div style={{padding: '22px 36px', borderRadius: 18, background: C.florc, color: C.monte, fontWeight: 800, fontSize: 52, boxShadow: '0 16px 40px rgba(0,0,0,.35)'}}>Sin etiqueta de IA</div>
+          <div style={{padding: '22px 36px', borderRadius: 18, background: C.florc, color: C.monte, fontWeight: 800, fontSize: 52, boxShadow: '0 16px 40px rgba(0,0,0,.35)'}}>{beat.labels?.[0] ?? 'Sin etiqueta de IA'}</div>
         </div>
       </div>;
     }
@@ -122,8 +122,8 @@ const Visual: React.FC<{beat: Beat}> = ({beat}) => {
       const q = sp(t - 0.05, fps, {damping: 14, mass: 0.8, stiffness: 120});
       const on = interpolate(t, [cue(0), cue(0) + 0.25], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
       return <div style={{marginTop: 60, marginLeft: 210, width: 420, height: 560, borderRadius: 60, border: `14px solid ${C.niebla}`, background: '#0c1813', padding: '70px 34px', transform: `translateY(${(1 - q) * 600}px) rotate(${-4 + 4 * q}deg)`}}>
-        <div style={{color: C.salvia, fontSize: 30, fontWeight: 700}}>Configuración avanzada</div>
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 50, color: C.niebla, fontSize: 38, fontWeight: 800}}>Etiqueta de IA
+        <div style={{color: C.salvia, fontSize: 30, fontWeight: 700}}>{beat.labels?.[0] ?? 'Configuración avanzada'}</div>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 50, color: C.niebla, fontSize: 38, fontWeight: 800}}>{beat.labels?.[1] ?? 'Etiqueta de IA'}
           <div style={{width: 110, height: 62, borderRadius: 31, background: interpolate(on, [0, 1], [0, 1]) > 0.5 ? C.florc : '#3a4a42', position: 'relative'}}>
             <div style={{position: 'absolute', top: 6, left: 6 + on * 48, width: 50, height: 50, borderRadius: 25, background: C.niebla}} /></div>
         </div>
@@ -133,9 +133,9 @@ const Visual: React.FC<{beat: Beat}> = ({beat}) => {
       const q = sp(t - 0.9, fps, {damping: 8, mass: 0.5, stiffness: 160});
       return <div style={{position: 'absolute', right: 90, top: 330, fontSize: 200, color: C.florc, transform: `scale(${q}) rotate(${t * 40}deg)`}}>✦</div>;
     }
-    case 'num2': case 'num3': {
+    case 'num1': case 'num2': case 'num3': {
       const q = sp(t, fps, {damping: 12, mass: 0.7, stiffness: 120});
-      return <div style={{position: 'absolute', right: 40, top: 250, fontWeight: 800, fontSize: 520, lineHeight: 1, letterSpacing: '-0.06em', color: P.fg, opacity: 0.1, transform: `translateX(${(1 - q) * 300}px)`}}>{beat.visual === 'num2' ? '02' : '03'}</div>;
+      return <div style={{position: 'absolute', right: 40, top: 250, fontWeight: 800, fontSize: 520, lineHeight: 1, letterSpacing: '-0.06em', color: P.fg, opacity: 0.1, transform: `translateX(${(1 - q) * 300}px)`}}>{beat.visual === 'num1' ? '01' : beat.visual === 'num2' ? '02' : '03'}</div>;
     }
     case 'chat': {
       // burbuja de mensaje que entra y luego muestra un reloj de "programado"
@@ -186,12 +186,12 @@ const BeatView: React.FC<{beat: Beat; idx: number}> = ({beat, idx}) => {
   const punch = 1 + 0.12 * (1 - sp(t, fps, {damping: 14, mass: 0.6, stiffness: 120}));
   const drift = 1 + 0.035 * (t / Math.max(dur, 0.5));
   const shake = beat.bg === 'flor' ? Math.sin(t * 60) * 6 * Math.max(0, 1 - t * 4) : 0;
-  const hasVis = !!beat.visual && !['spark', 'num2', 'num3'].includes(beat.visual);
+  const hasVis = !!beat.visual && !['spark', 'num1', 'num2', 'num3'].includes(beat.visual);
   return (
     <AbsoluteFill style={{background: P.bg, clipPath: clip, transform: `translateX(${slide}px)`}}>
       <AbsoluteFill style={{transform: `scale(${punch * drift}) translate(${shake}px, ${shake * 0.5}px) rotate(${(random(`rot${idx}`) - 0.5) * 1.6}deg)`,
         padding: '0 90px', justifyContent: hasVis ? 'flex-start' : 'center', paddingTop: hasVis ? 330 : 0}}>
-        <Visual beat={{...beat, visual: ['spark', 'num2', 'num3'].includes(beat.visual || '') ? beat.visual : null}} />
+        <Visual beat={{...beat, visual: ['spark', 'num1', 'num2', 'num3'].includes(beat.visual || '') ? beat.visual : null}} />
         <Kinetic beat={beat} seed={idx} />
         {hasVis && <Visual beat={beat} />}
       </AbsoluteFill>

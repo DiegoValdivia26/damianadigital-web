@@ -1,0 +1,140 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+7,
+"Ese botón de Promocionar en Instagram parece fácil.",
+"monte",
+[
+"Promocionar"
+],
+null,
+[]
+],
+[
+8,
+17,
+"Pero no es lo mismo que un anuncio de verdad.",
+"flor",
+[
+"verdad."
+],
+null,
+[]
+],
+[
+18,
+26,
+"Promocionar sirve para que más gente vea una publicación.",
+"niebla",
+[
+"vea"
+],
+null,
+[]
+],
+[
+27,
+35,
+"Pero no puedes probar varios anuncios a la vez,",
+"monte",
+[
+"probar"
+],
+"strike",
+[
+30
+],
+[
+"Probar anuncios"
+]
+],
+[
+36,
+44,
+"ni pedirle a Meta que busque gente que compra,",
+"monte",
+[
+"compra,"
+],
+"strike",
+[
+44
+],
+[
+"Buscar compradores"
+]
+],
+[
+45,
+52,
+"ni saber bien cuánto te costó cada cliente.",
+"monte",
+[
+"cliente."
+],
+"strike",
+[
+52
+],
+[
+"Costo por cliente"
+]
+],
+[
+53,
+58,
+"Desde el Administrador de anuncios, sí.",
+"flor",
+[
+"sí."
+],
+null,
+[]
+],
+[
+59,
+68,
+"Eliges el objetivo, pruebas varias versiones y mides qué funciona.",
+"monte",
+[
+"funciona."
+],
+"chips3",
+[
+61,
+64,
+68
+],
+[
+"Objetivo",
+"Versiones",
+"Medición"
+]
+],
+[
+69,
+70,
+"Mismo dinero.",
+"niebla",
+[
+"dinero."
+],
+null,
+[]
+],
+[
+71,
+73,
+"Resultados muy distintos.",
+"flor",
+[
+"distintos."
+],
+null,
+[]
+]
+]
+}
