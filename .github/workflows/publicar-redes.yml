@@ -2,6 +2,8 @@ name: Publicar en redes
 
 on:
   schedule:
+    # 10:50 am La Paz, para lo que va a las 11:00 am (carpetas AAAA-MM-DD_1100_...).
+    - cron: "50 17 * * *"
     # 12:50 pm La Paz (UTC-7); el script espera a la 1:00 pm.
     - cron: "50 19 * * *"
     # Respaldo 2:30 pm por si GitHub se salta la primera corrida (no repite nada).

@@ -16,7 +16,7 @@ Variables de entorno:
   IMAGE_BASE_URL   URL pública donde viven las imágenes (raíz del repo)
   VIDEO_BASE_URL   URL pública para los videos (por defecto el sitio, que los sirve como video/mp4)
 """
-import argparse, json, os, sys, time, urllib.parse, urllib.request, urllib.error
+import argparse, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 GRAPH = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v27.0")
@@ -113,25 +113,22 @@ def day_folders(day):
             nets = ["ig"]
         elif name.endswith("_solo-FB"):
             nets = ["fb"]
-        out.append((name, nets))
-    return out
+        m = re.match(r"\d{4}-\d{2}-\d{2}_(\d{2})(\d{2})(?:_|$)", name)  # hora opcional: AAAA-MM-DD_HHMM_...
+        hm = (int(m.group(1)), int(m.group(2))) if m else (HOUR, 0)
+        out.append((name, nets, hm))
+    return sorted(out, key=lambda x: x[2])  # estable: dentro de la misma hora respeta el orden de arriba
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fecha", help="AAAA-MM-DD (por defecto, hoy en La Paz)")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--no-esperar", action="store_true", help="no esperar a la 1:00 pm")
+    ap.add_argument("--no-esperar", action="store_true", help="no esperar la hora de publicación")
     a = ap.parse_args()
 
     now = datetime.now(LA_PAZ)
     day = a.fecha or now.strftime("%Y-%m-%d")
-    if not a.fecha and not a.no_esperar and not a.dry_run:
-        target = now.replace(hour=HOUR, minute=0, second=0, microsecond=0)
-        wait = (target - now).total_seconds()
-        if 0 < wait <= 3600:
-            print(f"Esperando {int(wait)} s hasta la 1:00 pm de La Paz")
-            time.sleep(wait)
+    scheduled = not a.fecha and not a.no_esperar and not a.dry_run
 
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     base = os.environ.get("IMAGE_BASE_URL", "").rstrip("/")
@@ -149,7 +146,15 @@ def main():
         ig_id = api("GET", page_id, fields="instagram_business_account")["instagram_business_account"]["id"]
 
     errors, first, broken = [], True, set()
-    for folder, nets in folders:
+    for folder, nets, (hh, mm) in folders:
+        if scheduled:
+            wait = (datetime.now(LA_PAZ).replace(hour=hh, minute=mm, second=0, microsecond=0) - datetime.now(LA_PAZ)).total_seconds()
+            if wait > 3600:
+                print(f"{folder}: toca a las {hh}:{mm:02d}, lo publica una corrida posterior")
+                continue
+            if wait > 0:
+                print(f"Esperando {int(wait)} s hasta las {hh}:{mm:02d} de La Paz")
+                time.sleep(wait)
         for post in sorted(os.listdir(os.path.join(PUBS, folder))):
             pdir = os.path.join(PUBS, folder, post)
             if not os.path.isdir(pdir):

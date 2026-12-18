@@ -7,3 +7,4 @@
 - Para probar a mano: Actions → Publicar en redes → Run workflow (con "prueba" marcado solo muestra lo que haría).
 - Necesita el secret `META_PAGE_TOKEN` (token de la página de Facebook con permisos de publicación en IG y FB).
 - Reels: carpeta `AAAA-MM-DD_reel/1-<tema>/` con `reel.mp4`, `copy.txt` y opcional `portada.jpg`. Se publican después de los posts del día. En IG van solo a la pestaña Reels (no aparecen en la cuadrícula); en FB como reel de la página. El video se lee desde damianadigital.com (GitHub Pages lo sirve como video/mp4), así que tiene que estar en `main` antes de la 1:00 pm.
+- Hora distinta a la 1:00 pm: pon la hora en el nombre de la carpeta del día, `AAAA-MM-DD_HHMM_...` (por ejemplo `2026-12-23_1100_reel`). Hay corrida a las 10:50 am para lo de las 11:00; si falla, la de 12:50 pm lo recoge.
