@@ -1,0 +1,64 @@
+name: Publicar en redes
+
+on:
+  schedule:
+    # 12:50 pm La Paz (UTC-7); el script espera a la 1:00 pm.
+    - cron: "50 19 * * *"
+    # Respaldo 2:30 pm por si GitHub se salta la primera corrida (no repite nada).
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha a publicar (AAAA-MM-DD). Vacío = hoy"
+        required: false
+      prueba:
+        description: "Solo mostrar qué se publicaría, sin publicar"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publicar-redes
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          FB_PAGE_ID: "1458288037373506"
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+        run: |
+          args=""
+          if [ -n "${{ inputs.fecha }}" ]; then args="$args --fecha ${{ inputs.fecha }} --no-esperar"; fi
+          if [ "${{ inputs.prueba }}" = "true" ]; then args="$args --dry-run"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then args="$args --no-esperar"; fi
+          python redes/publicar.py $args
+      - name: Guardar registro de lo publicado
+        if: always()
+        run: |
+          git config user.name "damiana-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add redes/publicado.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Registro de publicaciones $(TZ=America/Mazatlan date +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: Avisar si algo falló
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Falló la publicación en redes del $(TZ=America/Mazatlan date +%F)" \
+            --body "Revisa la corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
