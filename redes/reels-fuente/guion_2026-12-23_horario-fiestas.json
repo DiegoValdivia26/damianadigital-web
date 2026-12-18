@@ -1,0 +1,15 @@
+{"tempo":1.06,"lead":0.35,"beats":[
+[0,2,"¿Abres el 31?","flor",["31?"],null,[]],
+[3,7,"¿Y el 1 de enero?","monte",["enero?"],null,[]],
+[8,12,"Tus clientes no lo saben.","niebla",["saben."],null,[]],
+[13,18,"Google les dice que estás abierto.","monte",["Google"],"sticker",[18],["Abierto"]],
+[19,22,"Llegan… y encuentran cerrado.","monte",["cerrado."],"strike",[22],["Abierto"]],
+[23,29,"Pon tu horario de fiestas en Google.","niebla",["fiestas"],null,[]],
+[30,37,"Se llama Horario especial y tarda un minuto.","monte",["especial"],"spark",[]],
+[38,46,"Busca tu negocio en Google y toca Editar perfil.","monte",["Busca"],"sticker",[45],["Editar perfil"]],
+[47,54,"Entra a Horario y luego a Horario especial.","monte",["Entra"],"num2",[]],
+[55,66,"Elige la fecha, pon tu horario o márcalo como cerrado y guarda.","niebla",["guarda."],"num3",[]],
+[67,72,"Hazlo para cada día que cambies.","flor",["cada"],null,[]],
+[73,81,"Y avísalo también en tu WhatsApp y en Instagram.","monte",["avísalo"],"chips3",[78,81],["WhatsApp","Instagram"]],
+[82,88,"Que nadie llegue a una cortina cerrada.","flor",["cortina"],null,[]]
+]}
