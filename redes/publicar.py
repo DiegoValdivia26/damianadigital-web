@@ -16,7 +16,7 @@ Variables de entorno:
 import argparse, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
-GRAPH = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v24.0")
+GRAPH = "https://graph.facebook.com/" + os.environ.get("GRAPH_VERSION", "v27.0")
 LA_PAZ = timezone(timedelta(hours=-7))  # BCS: UTC-7 todo el año
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBS = os.path.join(HERE, "publicaciones")
