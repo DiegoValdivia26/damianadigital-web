@@ -109,6 +109,9 @@ def main():
     base = os.environ.get("IMAGE_BASE_URL", "").rstrip("/")
     page_id = os.environ.get("FB_PAGE_ID", "")
     ig_id = os.environ.get("IG_USER_ID", "")
+    if a.dry_run and os.environ.get("META_PAGE_TOKEN"):
+        pg = api("GET", page_id, fields="name,instagram_business_account{username}")
+        print(f"Token OK: página {pg.get('name')}, IG @{pg.get('instagram_business_account', {}).get('username')}")
     folders = day_folders(day)
     if not folders:
         print(f"{day}: no hay nada programado")
