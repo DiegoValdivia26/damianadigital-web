@@ -1,0 +1,137 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+5,
+"Revisa el link de tu bio.",
+"monte",
+[
+"bio."
+],
+null,
+[]
+],
+[
+6,
+8,
+"¿A dónde manda?",
+"flor",
+[
+"manda?"
+],
+null,
+[]
+],
+[
+9,
+15,
+"Si manda a una lista con 10 botones,",
+"monte",
+[
+"10"
+],
+"grid",
+[
+15
+]
+],
+[
+16,
+23,
+"estás haciendo que tu cliente piense de más.",
+"niebla",
+[
+"piense"
+],
+null,
+[]
+],
+[
+24,
+33,
+"Cada botón extra es una oportunidad de que se vaya.",
+"monte",
+[
+"vaya."
+],
+null,
+[]
+],
+[
+34,
+36,
+"Lo que funciona:",
+"flor",
+[
+"funciona:"
+],
+null,
+[]
+],
+[
+37,
+39,
+"un solo destino.",
+"niebla",
+[
+"solo"
+],
+null,
+[]
+],
+[
+40,
+49,
+"Tu sitio web, con lo que vendes y cómo comprarlo.",
+"monte",
+[
+"web,"
+],
+"check",
+[
+42
+]
+],
+[
+50,
+58,
+"O un WhatsApp directo con un mensaje ya escrito.",
+"monte",
+[
+"directo"
+],
+"chat",
+[
+58
+],
+[
+"Hola, quiero información",
+"Mensaje ya escrito"
+]
+],
+[
+59,
+65,
+"Un clic, y ya está hablando contigo.",
+"flor",
+[
+"clic,"
+],
+null,
+[]
+],
+[
+66,
+69,
+"Menos opciones, más clientes.",
+"niebla",
+[
+"clientes."
+],
+null,
+[]
+]
+]
+}

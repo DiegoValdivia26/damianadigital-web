@@ -1,0 +1,147 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+7,
+"Si tu página tarda más de 3 segundos",
+"monte",
+[
+"3"
+],
+null,
+[]
+],
+[
+8,
+12,
+"en abrir en el celular,",
+"niebla",
+[
+"celular,"
+],
+null,
+[]
+],
+[
+13,
+21,
+"más de la mitad de la gente se va.",
+"flor",
+[
+"mitad"
+],
+null,
+[]
+],
+[
+22,
+27,
+"Ni siquiera ve lo que vendes.",
+"monte",
+[
+"vendes."
+],
+null,
+[]
+],
+[
+28,
+30,
+"Pruébalo gratis.",
+"niebla",
+[
+"gratis."
+],
+null,
+[]
+],
+[
+31,
+35,
+"Busca PageSpeed Insights de Google,",
+"monte",
+[
+"PageSpeed"
+],
+"num1",
+[]
+],
+[
+36,
+44,
+"pega la dirección de tu sitio y elige celular.",
+"monte",
+[
+"celular."
+],
+"num2",
+[]
+],
+[
+45,
+51,
+"En un minuto te da una calificación.",
+"monte",
+[
+"calificación."
+],
+"num3",
+[]
+],
+[
+52,
+60,
+"Si sale en rojo, algo está frenando tu página:",
+"flor",
+[
+"rojo,"
+],
+null,
+[]
+],
+[
+61,
+70,
+"fotos muy pesadas, demasiadas cosas cargando o un hosting lento.",
+"monte",
+[
+"pesadas,"
+],
+"chips3",
+[
+63,
+66,
+70
+],
+[
+"Fotos pesadas",
+"Mucho cargando",
+"Hosting lento"
+]
+],
+[
+71,
+75,
+"Una web rápida vende más.",
+"niebla",
+[
+"rápida"
+],
+null,
+[]
+],
+[
+76,
+78,
+"Así de simple.",
+"flor",
+[
+"simple."
+],
+null,
+[]
+]
+]
+}

@@ -1,0 +1,136 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+8,
+"¿Sabes de dónde viene cada cliente que te escribe?",
+"monte",
+[
+"dónde"
+],
+null,
+[]
+],
+[
+9,
+12,
+"Casi nadie lo sabe.",
+"flor",
+[
+"nadie"
+],
+null,
+[]
+],
+[
+13,
+14,
+"Truco simple:",
+"niebla",
+[
+"simple:"
+],
+null,
+[]
+],
+[
+15,
+24,
+"haz un link de WhatsApp con un mensaje ya escrito.",
+"monte",
+[
+"link"
+],
+"chat",
+[
+24
+],
+[
+"wa.me/52…?text=Hola",
+"Mensaje ya escrito"
+]
+],
+[
+25,
+34,
+"Uno para Instagram: «Hola, los vi en Instagram».",
+"monte",
+[
+"Instagram:"
+],
+"chat",
+[
+30
+],
+[
+"Hola, los vi en Instagram",
+"Link de Instagram"
+]
+],
+[
+35,
+42,
+"Otro para Google: «Hola, los encontré en Google».",
+"monte",
+[
+"Google:"
+],
+"chat",
+[
+38
+],
+[
+"Hola, los encontré en Google",
+"Link de Google"
+]
+],
+[
+43,
+47,
+"Y otro para tus anuncios.",
+"flor",
+[
+"anuncios."
+],
+null,
+[]
+],
+[
+48,
+57,
+"Cuando te escriban, el mensaje te dice de dónde vienen.",
+"monte",
+[
+"mensaje"
+],
+null,
+[]
+],
+[
+58,
+62,
+"A fin de mes cuentas,",
+"niebla",
+[
+"cuentas,"
+],
+"chart",
+[
+62
+]
+],
+[
+63,
+68,
+"y sabes dónde poner tu dinero.",
+"flor",
+[
+"dinero."
+],
+null,
+[]
+]
+]
+}

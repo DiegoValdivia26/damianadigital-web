@@ -1,0 +1,164 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+2,
+"Haz esta prueba.",
+"flor",
+[
+"prueba."
+],
+null,
+[]
+],
+[
+3,
+4,
+"10 segundos.",
+"monte",
+[
+"10"
+],
+null,
+[]
+],
+[
+5,
+13,
+"Abre Google y escribe el nombre de tu negocio.",
+"monte",
+[
+"Google"
+],
+"chat",
+[
+13
+],
+[
+"Nombre de tu negocio",
+"Buscar en Google"
+]
+],
+[
+14,
+15,
+"¿Qué sale?",
+"flor",
+[
+"sale?"
+],
+null,
+[]
+],
+[
+16,
+22,
+"¿Tu sitio web? ¿Tu horario? ¿Tus reseñas?",
+"monte",
+[
+"reseñas?"
+],
+"chips3",
+[
+18,
+20,
+22
+],
+[
+"Sitio web",
+"Horario",
+"Reseñas"
+]
+],
+[
+23,
+26,
+"¿O sale otro negocio?",
+"niebla",
+[
+"otro"
+],
+null,
+[]
+],
+[
+27,
+35,
+"Así te ve un cliente nuevo antes de llamarte.",
+"monte",
+[
+"cliente"
+],
+null,
+[]
+],
+[
+36,
+46,
+"Si no encuentra nada, se va con el que sí aparece.",
+"flor",
+[
+"aparece."
+],
+null,
+[]
+],
+[
+47,
+51,
+"Tres cosas que deberían salir:",
+"niebla",
+[
+"Tres"
+],
+null,
+[]
+],
+[
+52,
+59,
+"Tu ficha de Google con horario y fotos,",
+"monte",
+[
+"ficha"
+],
+"num1",
+[]
+],
+[
+60,
+62,
+"tu sitio web",
+"monte",
+[
+"web"
+],
+"num2",
+[]
+],
+[
+63,
+65,
+"y reseñas recientes.",
+"monte",
+[
+"reseñas"
+],
+"num3",
+[]
+],
+[
+66,
+76,
+"Si te falta una, ahí está tu primer pendiente del año.",
+"flor",
+[
+"pendiente"
+],
+null,
+[]
+]
+]
+}

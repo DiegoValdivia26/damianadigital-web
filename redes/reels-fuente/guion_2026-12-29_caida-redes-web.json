@@ -1,0 +1,167 @@
+{
+"tempo": 1.06,
+"lead": 0.35,
+"beats": [
+[
+0,
+3,
+"A mediados de diciembre",
+"monte",
+[
+"diciembre"
+],
+null,
+[]
+],
+[
+4,
+9,
+"se cayeron Instagram, Facebook y WhatsApp.",
+"monte",
+[
+"cayeron"
+],
+"chips3",
+[
+6,
+7,
+9
+],
+[
+"Instagram",
+"Facebook",
+"WhatsApp"
+]
+],
+[
+10,
+11,
+"Por horas.",
+"flor",
+[
+"horas."
+],
+null,
+[]
+],
+[
+12,
+22,
+"Si tu negocio solo vive ahí, ese día nadie te encontró.",
+"niebla",
+[
+"nadie"
+],
+null,
+[]
+],
+[
+23,
+29,
+"Nadie pudo escribirte. Nadie vio tus precios.",
+"monte",
+[
+"escribirte."
+],
+"strike",
+[
+25,
+29
+],
+[
+"Mensajes",
+"Precios"
+]
+],
+[
+30,
+36,
+"Tu Instagram no es tuyo. Es prestado.",
+"flor",
+[
+"prestado."
+],
+null,
+[]
+],
+[
+37,
+42,
+"Tu sitio web sí es tuyo.",
+"monte",
+[
+"tuyo."
+],
+"check",
+[
+42
+]
+],
+[
+43,
+51,
+"Ahí están tu catálogo, tu ubicación y tu contacto,",
+"monte",
+[
+"catálogo,"
+],
+"chips3",
+[
+46,
+48,
+51
+],
+[
+"Catálogo",
+"Ubicación",
+"Contacto"
+]
+],
+[
+52,
+57,
+"aunque se caiga todo lo demás.",
+"flor",
+[
+"todo"
+],
+null,
+[]
+],
+[
+58,
+62,
+"Y Google te sigue mostrando.",
+"niebla",
+[
+"Google"
+],
+"chart",
+[
+62
+]
+],
+[
+63,
+68,
+"Redes Sociales, para que te conozcan.",
+"monte",
+[
+"Sociales,"
+],
+null,
+[]
+],
+[
+69,
+75,
+"Tu web, para que siempre te encuentren.",
+"flor",
+[
+"siempre"
+],
+null,
+[]
+]
+]
+}
