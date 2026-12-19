@@ -46,8 +46,8 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           FB_PAGE_ID: "1458288037373506"
           IG_USER_ID: ${{ vars.IG_USER_ID }}
-          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
         run: |
+          export IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)"
           args=""
           if [ -n "${{ inputs.fecha }}" ]; then args="$args --fecha ${{ inputs.fecha }} --no-esperar"; fi
           if [ "${{ inputs.prueba }}" = "true" ]; then args="$args --dry-run"; fi
