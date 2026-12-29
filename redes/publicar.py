@@ -54,6 +54,38 @@ def wait_ready(container_id, tries=30):
     raise RuntimeError(f"contenedor {container_id} no quedó listo")
 
 
+class MaybePublished(Exception):
+    """IG respondió con error pero el post pudo haber salido: se registra para no repetirlo."""
+    def __init__(self, ref, msg):
+        super().__init__(msg)
+        self.ref = ref
+
+
+def ig_live(ig_id, caption):
+    """Id del post de IG reciente con el mismo copy, o None."""
+    head = caption.strip()[:80]
+    for m in api("GET", f"{ig_id}/media", fields="id,caption", limit="25").get("data", []):
+        if (m.get("caption") or "").strip()[:80] == head:
+            return m["id"]
+    return None
+
+
+def ig_publish(ig_id, c, caption):
+    try:
+        return api("POST", f"{ig_id}/media_publish", creation_id=c)["id"]
+    except RuntimeError as e:
+        # IG a veces publica y aun así responde con error (p. ej. 2207051 "Se bloqueó la acción").
+        time.sleep(20)
+        try:
+            live = ig_live(ig_id, caption)
+        except RuntimeError:
+            live = None
+        if live:
+            print("   IG respondió con error pero el post sí salió")
+            return live
+        raise MaybePublished(f"revisar-en-IG:{c}", f"{e} (no se reintenta: revisa en IG si salió)")
+
+
 def publish_ig(ig_id, urls, caption):
     if len(urls) == 1:
         c = api("POST", f"{ig_id}/media", image_url=urls[0], caption=caption)["id"]
@@ -66,7 +98,7 @@ def publish_ig(ig_id, urls, caption):
         c = api("POST", f"{ig_id}/media", media_type="CAROUSEL",
                 children=",".join(kids), caption=caption)["id"]
     wait_ready(c)
-    return api("POST", f"{ig_id}/media_publish", creation_id=c)["id"]
+    return ig_publish(ig_id, c, caption)
 
 
 def publish_ig_reel(ig_id, video_url, caption, cover_url=None):
@@ -75,7 +107,7 @@ def publish_ig_reel(ig_id, video_url, caption, cover_url=None):
         params["cover_url"] = cover_url
     c = api("POST", f"{ig_id}/media", **params)["id"]
     wait_ready(c, tries=120)  # hasta 10 min mientras IG procesa el video
-    return api("POST", f"{ig_id}/media_publish", creation_id=c)["id"]
+    return ig_publish(ig_id, c, caption)
 
 
 def publish_fb_reel(page_id, video_url, caption):
@@ -136,8 +168,13 @@ def main():
     page_id = os.environ.get("FB_PAGE_ID", "")
     ig_id = os.environ.get("IG_USER_ID", "")
     if a.dry_run and os.environ.get("META_PAGE_TOKEN"):
-        pg = api("GET", page_id, fields="name,instagram_business_account{username}")
+        pg = api("GET", page_id, fields="name,instagram_business_account{id,username}")
         print(f"Token OK: página {pg.get('name')}, IG @{pg.get('instagram_business_account', {}).get('username')}")
+        igid = pg.get("instagram_business_account", {}).get("id")
+        if igid:
+            print("Últimos posts en IG:")
+            for m in api("GET", f"{igid}/media", fields="id,timestamp,caption", limit="15").get("data", []):
+                print(f"   {m['timestamp']} {m['id']} {(m.get('caption') or '')[:50]!r}")
     folders = day_folders(day)
     if not folders:
         print(f"{day}: no hay nada programado")
@@ -187,6 +224,17 @@ def main():
                 if not first:
                     time.sleep(45)  # deja tiempo entre posts para que el orden del grid se respete
                 first = False
+                if net == "ig":
+                    try:
+                        live = ig_live(ig_id, caption)
+                    except RuntimeError as e:
+                        live = None
+                        print("   no pude revisar IG:", e)
+                    if live:
+                        print(f"   ya está en IG ({live}), solo lo registro")
+                        state[key] = {"id": live, "at": datetime.now(LA_PAZ).isoformat(timespec="seconds")}
+                        json.dump(state, open(STATE, "w"), indent=1, ensure_ascii=False)
+                        continue
                 try:
                     if is_reel:
                         pid = (publish_ig_reel(ig_id, video, caption, cover) if net == "ig"
@@ -196,6 +244,14 @@ def main():
                     state[key] = {"id": pid, "at": datetime.now(LA_PAZ).isoformat(timespec="seconds")}
                     json.dump(state, open(STATE, "w"), indent=1, ensure_ascii=False)
                     print("   publicado:", pid)
+                except MaybePublished as e:
+                    # se registra para que ninguna corrida lo vuelva a intentar y se duplique
+                    state[key] = {"id": e.ref, "at": datetime.now(LA_PAZ).isoformat(timespec="seconds")}
+                    json.dump(state, open(STATE, "w"), indent=1, ensure_ascii=False)
+                    print("   ERROR:", e)
+                    errors.append(f"{key}: {e}")
+                    if not is_reel:
+                        broken.add(net)
                 except Exception as e:
                     print("   ERROR:", e)
                     errors.append(f"{key}: {e}")
